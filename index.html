@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kingsley Wang | Head Boy Candidate 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --navy: #0a1628; --navy-light: #1a2d4a; --blue: #2563eb; --blue-light: #3b82f6; --gold: #f59e0b; --gold-light: #fbbf24; --white: #ffffff; --gray-100: #f8fafc; --gray-200: #e2e8f0; --gray-600: #475569; --gray-800: #1e293b; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--gray-100); color: var(--gray-800); line-height: 1.6; overflow-x: hidden; }
+        nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 1rem 2rem; transition: all 0.3s ease; }
+        nav.scrolled { background: rgba(10, 22, 40, 0.95); backdrop-filter: blur(10px); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1); }
+        .nav-container { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--white); text-decoration: none; }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { color: var(--white); text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: color 0.3s ease; }
+        .hero { min-height: 100vh; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%); position: relative; display: flex; align-items: center; overflow: hidden; }
+        .hero-container { max-width: 1400px; margin: 0 auto; padding: 6rem 2rem 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; position: relative; z-index: 1; }
+        .hero-content { color: var(--white); }
+        .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); padding: 0.5rem 1.25rem; border-radius: 50px; font-size: 0.875rem; font-weight: 500; margin-bottom: 1.5rem; border: 1px solid rgba(255, 255, 255, 0.2); }
+        .hero-badge span { color: var(--gold); }
+        .hero-title { font-family: 'Playfair Display', serif; font-size: 4rem; font-weight: 700; line-height: 1.1; margin-bottom: 0.5rem; }
+        .hero-name-cn { font-size: 1.5rem; font-weight: 400; color: var(--gray-200); margin-bottom: 2rem; }
+        .hero-tagline { font-size: 2rem; font-weight: 300; color: var(--gold-light); margin-bottom: 2rem; line-height: 1.3; }
+        .hero-quote { font-size: 1.125rem; font-style: italic; color: var(--gray-200); border-left: 3px solid var(--gold); padding-left: 1.5rem; margin-bottom: 2.5rem; }
+        .hero-cta { display: flex; gap: 1rem; }
+        .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 1rem 2rem; border-radius: 50px; font-weight: 600; text-decoration: none; transition: all 0.3s ease; cursor: pointer; border: none; font-size: 1rem; }
+        .btn-primary { background: var(--gold); color: var(--navy); }
+        .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+        .btn-secondary { background: transparent; color: var(--white); border: 2px solid var(--white); }
+        .btn-secondary:hover { background: var(--white); color: var(--navy); }
+        .hero-image { position: relative; }
+        .hero-image-wrapper { position: relative; border-radius: 30px; overflow: hidden; box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4); }
+        .hero-image-wrapper::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(10, 22, 40, 0.8) 100%); z-index: 1; }
+        .hero-image img { width: 100%; height: 600px; object-fit: cover; display: block; }
+        .hero-image-accent { position: absolute; top: -20px; right: -20px; width: 100px; height: 100px; background: var(--gold); border-radius: 20px; z-index: -1; }
+        .hero-stats { position: absolute; bottom: 2rem; left: 2rem; right: 2rem; display: flex; gap: 2rem; z-index: 2; }
+        .hero-stat { text-align: center; }
+        .hero-stat-value { font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 700; color: var(--white); }
+        .hero-stat-label { font-size: 0.75rem; color: var(--gray-200); text-transform: uppercase; letter-spacing: 1px; }
+        section { padding: 8rem 2rem; }
+        .section-container { max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-label { display: inline-block; font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 3px; color: var(--blue); margin-bottom: 1rem; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 700; color: var(--navy); margin-bottom: 1rem; }
+        .section-subtitle { font-size: 1.25rem; color: var(--gray-600); max-width: 600px; margin: 0 auto; }
+        .about { background: var(--white); }
+        .about-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; align-items: center; }
+        .about-image-main { width: 100%; border-radius: 20px; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1); }
+        .about-content h3 { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--navy); margin-bottom: 1.5rem; }
+        .about-content h3 span { color: var(--gold); }
+        .about-text { font-size: 1.125rem; color: var(--gray-600); margin-bottom: 2rem; line-height: 1.8; }
+        .about-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .about-highlight { display: flex; align-items: flex-start; gap: 1rem; }
+        .about-highlight-icon { width: 50px; height: 50px; background: linear-gradient(135deg, var(--blue) 0%, var(--blue-light) 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .about-highlight-icon svg { width: 24px; height: 24px; color: var(--white); }
+        .about-highlight h4 { font-size: 1rem; font-weight: 600; color: var(--navy); margin-bottom: 0.25rem; }
+        .about-highlight p { font-size: 0.875rem; color: var(--gray-600); }
+        .life { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%); }
+        .life .section-label { color: var(--gold); }
+        .life .section-title { color: var(--white); }
+        .life .section-subtitle { color: var(--gray-200); }
+        .life-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+        .life-item { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 1; cursor: pointer; transition: transform 0.4s ease; }
+        .life-item:hover { transform: scale(1.05); }
+        .life-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+        .life-item:hover img { transform: scale(1.1); }
+        .life-item-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(10, 22, 40, 0.9) 100%); opacity: 0; transition: opacity 0.3s ease; display: flex; align-items: flex-end; padding: 1rem; }
+        .life-item:hover .life-item-overlay { opacity: 1; }
+        .life-item-caption { color: var(--white); font-size: 0.875rem; font-weight: 500; }
+        .life-item:nth-child(1) { grid-column: span 2; aspect-ratio: 2/1; }
+        .policies { background: var(--gray-100); }
+        .policies-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+        .policy-card { background: var(--white); border-radius: 24px; padding: 2.5rem; position: relative; overflow: hidden; transition: all 0.4s ease; border: 1px solid var(--gray-200); }
+        .policy-card:hover { transform: translateY(-10px); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1); border-color: var(--blue); }
+        .policy-number { position: absolute; top: -10px; right: 20px; font-family: 'Playfair Display', serif; font-size: 8rem; font-weight: 700; color: var(--gray-100); line-height: 1; z-index: 0; }
+        .policy-icon { width: 70px; height: 70px; background: linear-gradient(135deg, var(--blue) 0%, var(--blue-light) 100%); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; position: relative; z-index: 1; }
+        .policy-icon svg { width: 32px; height: 32px; color: var(--white); }
+        .policy-card h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--navy); margin-bottom: 1rem; position: relative; z-index: 1; }
+        .policy-card p { color: var(--gray-600); line-height: 1.7; position: relative; z-index: 1; }
+        .vision { background: var(--white); }
+        .vision-content { text-align: center; max-width: 900px; margin: 0 auto; }
+        .vision-quote { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 500; color: var(--navy); line-height: 1.4; margin-bottom: 3rem; font-style: italic; }
+        .vision-quote::before { content: '"'; color: var(--gold); }
+        .vision-quote::after { content: '"'; color: var(--gold); }
+        .vision-author { display: flex; align-items: center; justify-content: center; gap: 1rem; }
+        .vision-author img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); }
+        .vision-author-info h4 { font-size: 1.25rem; color: var(--navy); margin-bottom: 0.25rem; }
+        .vision-author-info p { font-size: 0.875rem; color: var(--gray-600); }
+        .contact { background: var(--gray-100); }
+        .contact-content { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+        .contact-info h3 { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--navy); margin-bottom: 1rem; }
+        .contact-info > p { font-size: 1.125rem; color: var(--gray-600); margin-bottom: 2rem; }
+        .contact-methods { display: flex; flex-direction: column; gap: 1.5rem; }
+        .contact-method { display: flex; align-items: center; gap: 1rem; padding: 1.25rem; background: var(--white); border-radius: 16px; transition: all 0.3s ease; }
+        .contact-method:hover { transform: translateX(10px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); }
+        .contact-method-icon { width: 50px; height: 50px; background: linear-gradient(135deg, var(--blue) 0%, var(--blue-light) 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+        .contact-method-icon svg { width: 24px; height: 24px; color: var(--white); }
+        .contact-method-info h4 { font-size: 1rem; color: var(--navy); margin-bottom: 0.25rem; }
+        .contact-method-info p { font-size: 0.875rem; color: var(--gray-600); }
+        .contact-cta { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%); border-radius: 24px; padding: 3rem; color: var(--white); display: flex; flex-direction: column; justify-content: center; }
+        .contact-cta h4 { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 1rem; }
+        .contact-cta p { font-size: 1rem; color: var(--gray-200); margin-bottom: 2rem; }
+        footer { background: var(--navy); padding: 3rem 2rem; text-align: center; color: var(--white); }
+        .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; }
+        .footer-tagline { color: var(--gray-200); margin-bottom: 1.5rem; }
+        .footer-copy { font-size: 0.875rem; color: var(--gray-200); }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-on-scroll { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+        @media (max-width: 1024px) { .hero-container { grid-template-columns: 1fr; text-align: center; } .hero-image img { height: 400px; } .hero-title { font-size: 3rem; } .hero-tagline { font-size: 1.5rem; } .about-grid { grid-template-columns: 1fr; } .policies-grid { grid-template-columns: 1fr; } .life-gallery { grid-template-columns: 1fr 1fr; } .life-item:nth-child(1) { grid-column: span 2; } .contact-content { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) { .nav-links { display: none; } .hero-title { font-size: 2.5rem; } .hero-image img { height: 350px; } .about-highlights { grid-template-columns: 1fr; } .life-gallery { grid-template-columns: 1fr; } .life-item:nth-child(1) { grid-column: span 1; } }
+    </style>
+</head>
+<body>
+    <nav id="navbar"><div class="nav-container"><a href="#" class="nav-logo">KW</a><ul class="nav-links"><li><a href="#about">About</a></li><li><a href="#life">Life</a></li><li><a href="#policies">Policies</a></li><li><a href="#vision">Vision</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+    <section class="hero" id="hero"><div class="hero-container"><div class="hero-content"><div class="hero-badge"><span>★</span> Head Boy Candidate 2026</div><h1 class="hero-title">Kingsley Wang</h1><p class="hero-name-cn">王君同</p><h2 class="hero-tagline">EDUCATED TO BE FREE, NOT USEFUL</h2><p class="hero-quote">"Education is about the freedom to find your own path, not just becoming a tool for the economy. Let's build a year that belongs to us."</p><div class="hero-cta"><a href="#vision" class="btn btn-primary">Read My Vision →</a><a href="#contact" class="btn btn-secondary">Get In Touch</a></div></div><div class="hero-image"><div class="hero-image-wrapper"><img src="hero.jpg.HEIC" alt="Kingsley Wang"><div class="hero-stats"><div class="hero-stat"><div class="hero-stat-value">Alverstone</div><div class="hero-stat-label">House Captain</div></div><div class="hero-stat"><div class="hero-stat-value">Rowing</div><div class="hero-stat-label">Captain</div></div><div class="hero-stat"><div class="hero-stat-value">2026</div><div class="hero-stat-label">Vision</div></div></div></div><div class="hero-image-accent"></div></div></div></section>
+    <section class="about" id="about"><div class="section-container"><div class="about-grid"><div class="about-image animate-on-scroll"><img src="hero.jpg.HEIC" alt="Kingsley Wang" class="about-image-main"></div><div class="about-content animate-on-scroll"><h3>A Leader Who <span>Listens</span></h3><p class="about-text">Hello, I'm Kingsley Wang (王君同). I have felt the pressure of "The System," and I have seen the cage. But more importantly, I have already started building the world I'm talking about, right here within these walls.</p><p class="about-text">From leading Alverstone House to rowing on the river, I've learned that our joy and our unique rhythms are not distractions from school life—they <em>are</em> school life.</p><div class="about-highlights"><div class="about-highlight"><div class="about-highlight-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></div><div><h4>House Captain</h4><p>Building spirit, not just managing teams</p></div></div><div class="about-highlight"><div class="about-highlight-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><h4>Rowing Captain</h4><p>Learning synchronized unity</p></div></div><div class="about-highlight"><div class="about-highlight-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div><h4>The People</h4><p>Listening to student voices</p></div></div><div class="about-highlight"><div class="about-highlight-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div><h4>Spirit of Joy</h4><p>Fighting for unscripted fun</p></div></div></div></div></div></div></section>
+    <section class="life" id="life"><div class="section-container"><div class="section-header animate-on-scroll"><span class="section-label">Behind the Campaign</span><h2 class="section-title">Life Beyond Politics</h2><p class="section-subtitle">The real Kingsley — moments of joy, friendship, and adventure.</p></div><div class="life-gallery"><div class="life-item animate-on-scroll"><img src="friends.jpg" alt="With friends"><div class="life-item-overlay"><span class="life-item-caption">Road trips with the crew 🚌</span></div></div><div class="life-item animate-on-scroll"><img src="thumbsup.jpg" alt="Thumbs up"><div class="life-item-overlay"><span class="life-item-caption">Good vibes only 👍</span></div></div><div class="life-item animate-on-scroll"><img src="event.jpg" alt="Fun event"><div class="life-item-overlay"><span class="life-item-caption">School events 🐺</span></div></div><div class="life-item animate-on-scroll"><img src="dinosaur.jpg" alt="Dinosaur"><div class="life-item-overlay"><span class="life-item-caption">Always curious 🦖</span></div></div><div class="life-item animate-on-scroll"><img src="skydeck.jpg.JPG" alt="Sky deck"><div class="life-item-overlay"><span class="life-item-caption">On top of the world 🌆</span></div></div></div></div></section>
+    <section class="policies" id="policies"><div class="section-container"><div class="section-header animate-on-scroll"><span class="section-label">The Blueprint</span><h2 class="section-title">Core Policies</h2><p class="section-subtitle">Actionable, realistic, and student-focused initiatives.</p></div><div class="policies-grid"><div class="policy-card animate-on-scroll"><span class="policy-number">01</span><div class="policy-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><h3>Individual Form</h3><p>Education should be the chisel that reveals our own form, not the one that forces someone else's. Supporting our artists, poets, and quiet thinkers.</p></div><div class="policy-card animate-on-scroll"><span class="policy-number">02</span><div class="policy-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><h3>The Heart of School Life</h3><p>Our joy and unscripted fun aren't distractions—they ARE school life. More events like the JOJO show to celebrate our collective spirit.</p></div><div class="policy-card animate-on-scroll"><span class="policy-number">03</span><div class="policy-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><h3>Synchronized Unity</h3><p>A crew only moves fast when unique people row in sync, not when they're forced to be the same. Building a community that values diversity.</p></div><div class="policy-card animate-on-scroll"><span class="policy-number">04</span><div class="policy-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/></svg></div><h3>Measured by Light</h3><p>A year where we are measured by the light in our eyes, not just the numbers on our papers. Prioritizing passion over endless comparison.</p></div></div></div></section>
+    <section class="vision" id="vision"><div class="section-container"><div class="vision-content animate-on-scroll"><span class="section-label">Vision 2026</span><h2 class="section-title">My Promise to You</h2><p class="vision-quote">I want a year where we are measured by the light in our eyes, not just the numbers on our papers.</p><div class="vision-author"><img src="hero.jpg.HEIC" alt="Kingsley Wang"><div class="vision-author-info"><h4>Kingsley Wang</h4><p>Head Boy Candidate 2026</p></div></div></div></div></section>
+    <section class="contact" id="contact"><div class="section-container"><div class="section-header animate-on-scroll"><span class="section-label">Get Involved</span><h2 class="section-title">Let's Connect</h2><p class="section-subtitle">"Let's build a year that belongs to us."</p></div><div class="contact-content"><div class="contact-info animate-on-scroll"><h3>Ready to Support?</h3><p>Join our volunteer team or simply spread the word.</p><div class="contact-methods"><div class="contact-method"><div class="contact-method-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/></svg></div><div class="contact-method-info"><h4>Instagram</h4><p>@Kingsley2026</p></div></div><div class="contact-method"><div class="contact-method-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div class="contact-method-info"><h4>Email</h4><p>k.wang@school.edu</p></div></div></div></div><div class="contact-cta animate-on-scroll"><h4>Vote for Freedom</h4><p>Your voice matters. Your vote shapes our future.</p><a href="mailto:k.wang@school.edu" class="btn btn-primary">Show Your Support ✓</a></div></div></div></section>
+    <footer><div class="footer-logo">Kingsley Wang</div><p class="footer-tagline">EDUCATED TO BE FREE, NOT USEFUL</p><p class="footer-copy">© 2026 Kingsley Wang for Head Boy 2026</p></footer>
+    <script>const navbar=document.getElementById('navbar');window.addEventListener('scroll',()=>{navbar.classList.toggle('scrolled',window.scrollY>50)});document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'})}));const observer=new IntersectionObserver(entries=>entries.forEach(e=>e.isIntersecting&&e.target.classList.add('visible')),{threshold:0.1});document.querySelectorAll('.animate-on-scroll').forEach(el=>observer.observe(el));</script>
+</body>
+</html>
